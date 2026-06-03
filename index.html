@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURAFIT LAB — Unlock Your Peak Performance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="logo-mark">AF</span>
+        <span class="logo-text">AURAFIT <em>LAB</em></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#trainers">Trainers</a></li>
+        <li><a href="#" class="nav-cta open-booking">Join Now</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#about" class="mm-link">About</a></li>
+      <li><a href="#programs" class="mm-link">Programs</a></li>
+      <li><a href="#pricing" class="mm-link">Pricing</a></li>
+      <li><a href="#contact" class="mm-link">Contact</a></li>
+      <li><a href="#trainers" class="mm-link">Trainers</a></li>
+      <li><a href="#" class="mm-link mm-cta open-booking">Join Now</a></li>
+    </ul>
+  </div>
+
+  <!-- ============================================================
+       BOOKING MODAL
+       ============================================================ -->
+  <div class="modal-overlay" id="bookingModal" role="dialog" aria-modal="true" aria-label="Book a class">
+    <div class="modal-box" id="modalBox">
+      <div class="modal-header">
+        <span class="modal-title">BOOK A CLASS</span>
+        <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      </div>
+
+      <!-- Step indicator -->
+      <div class="booking-steps">
+        <div class="bs-step active" data-step="1">
+          <div class="bs-num">01</div>
+          <div class="bs-label">Details</div>
+        </div>
+        <div class="bs-connector"></div>
+        <div class="bs-step" data-step="2">
+          <div class="bs-num">02</div>
+          <div class="bs-label">Date</div>
+        </div>
+        <div class="bs-connector"></div>
+        <div class="bs-step" data-step="3">
+          <div class="bs-num">03</div>
+          <div class="bs-label">Time</div>
+        </div>
+        <div class="bs-connector"></div>
+        <div class="bs-step" data-step="4">
+          <div class="bs-num">04</div>
+          <div class="bs-label">Class</div>
+        </div>
+        <div class="bs-connector"></div>
+        <div class="bs-step" data-step="5">
+          <div class="bs-num">05</div>
+          <div class="bs-label">Confirm</div>
+        </div>
+      </div>
+
+      <!-- Step 1: Personal Details -->
+      <div class="booking-panel" id="mstep1">
+        <h3 class="bp-title">Your Details</h3>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="inp-fname">First Name *</label>
+            <input type="text" id="inp-fname" placeholder="e.g. Alex" autocomplete="given-name">
+            <span class="field-error" id="err-fname">Please enter your first name.</span>
+          </div>
+          <div class="form-field">
+            <label for="inp-lname">Last Name *</label>
+            <input type="text" id="inp-lname" placeholder="e.g. Carter" autocomplete="family-name">
+            <span class="field-error" id="err-lname">Please enter your last name.</span>
+          </div>
+        </div>
+        <div class="form-row full">
+          <div class="form-field">
+            <label for="inp-email">Email Address *</label>
+            <input type="email" id="inp-email" placeholder="you@example.com" autocomplete="email">
+            <span class="field-error" id="err-email">Please enter a valid email address.</span>
+          </div>
+        </div>
+        <div class="form-row full">
+          <div class="form-field">
+            <label for="inp-phone">Phone Number *</label>
+            <input type="tel" id="inp-phone" placeholder="e.g. +1 (555) 000-0000" autocomplete="tel">
+            <span class="field-error" id="err-phone">Please enter a valid phone number.</span>
+          </div>
+        </div>
+        <div style="margin-top:24px;">
+          <button class="booking-next" id="mstep1Next">Choose a Date →</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Calendar -->
+      <div class="booking-panel hidden" id="mstep2">
+        <div class="calendar-header">
+          <button class="cal-nav" id="calPrev">&#8249;</button>
+          <span class="cal-month" id="calMonth"></span>
+          <button class="cal-nav" id="calNext">&#8250;</button>
+        </div>
+        <div class="calendar-grid">
+          <div class="cal-day-header">Mon</div>
+          <div class="cal-day-header">Tue</div>
+          <div class="cal-day-header">Wed</div>
+          <div class="cal-day-header">Thu</div>
+          <div class="cal-day-header">Fri</div>
+          <div class="cal-day-header">Sat</div>
+          <div class="cal-day-header">Sun</div>
+        </div>
+        <div class="calendar-days" id="calDays"></div>
+        <div class="booking-nav">
+          <button class="booking-back" id="mstep2Back">← Back</button>
+          <button class="booking-next" id="mstep2Next" disabled>Choose Time →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Time slots -->
+      <div class="booking-panel hidden" id="mstep3">
+        <h3 class="bp-title">Available Times — <span id="selectedDateLabel"></span></h3>
+        <div class="time-slots" id="timeSlots">
+          <button class="time-slot">06:00 AM</button>
+          <button class="time-slot">07:30 AM</button>
+          <button class="time-slot">09:00 AM</button>
+          <button class="time-slot">10:30 AM</button>
+          <button class="time-slot">12:00 PM</button>
+          <button class="time-slot booked" disabled>01:30 PM</button>
+          <button class="time-slot">03:00 PM</button>
+          <button class="time-slot">05:00 PM</button>
+          <button class="time-slot booked" disabled>06:30 PM</button>
+          <button class="time-slot">07:00 PM</button>
+          <button class="time-slot">08:30 PM</button>
+        </div>
+        <div class="booking-nav">
+          <button class="booking-back" id="mstep3Back">← Back</button>
+          <button class="booking-next" id="mstep3Next" disabled>Choose Class →</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Class type -->
+      <div class="booking-panel hidden" id="mstep4">
+        <h3 class="bp-title">Select Class Type</h3>
+        <div class="class-types" id="classTypes">
+          <button class="class-type-btn" data-class="Yoga">
+            <span class="ct-icon">🧘</span>
+            <span class="ct-name">Yoga</span>
+            <span class="ct-desc">Flow & breathwork</span>
+          </button>
+          <button class="class-type-btn" data-class="HIIT">
+            <span class="ct-icon">⚡</span>
+            <span class="ct-name">HIIT</span>
+            <span class="ct-desc">Max intensity intervals</span>
+          </button>
+          <button class="class-type-btn" data-class="Strength">
+            <span class="ct-icon">🏋️</span>
+            <span class="ct-name">Strength</span>
+            <span class="ct-desc">Iron & progressive load</span>
+          </button>
+          <button class="class-type-btn" data-class="Boxing">
+            <span class="ct-icon">🥊</span>
+            <span class="ct-name">Boxing</span>
+            <span class="ct-desc">Fight conditioning</span>
+          </button>
+        </div>
+        <div class="booking-nav">
+          <button class="booking-back" id="mstep4Back">← Back</button>
+          <button class="booking-next" id="mstep4Next" disabled>Confirm Booking →</button>
+        </div>
+      </div>
+
+      <!-- Step 5: Confirmation -->
+      <div class="booking-panel hidden" id="mstep5">
+        <div class="booking-confirm">
+          <div class="confirm-icon">✓</div>
+          <h3 class="confirm-title">Session Booked!</h3>
+          <div class="confirm-details" id="confirmDetails"></div>
+          <p class="confirm-sub">A confirmation will be sent to your email. See you on the floor.</p>
+          <button class="booking-next" id="bookAnother">Book Another Session</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+      <div class="hero-orb orb-3"></div>
+      <div class="scan-line"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Elite Performance System — Est. 2024
+      </div>
+      <h1 class="hero-title">
+        <span class="reveal-line line-1">UNLOCK</span>
+        <span class="reveal-line line-2">YOUR <em class="accent-word">PEAK</em></span>
+        <span class="reveal-line line-3">PERFORMANCE</span>
+      </h1>
+      <p class="hero-sub">Train smarter. Move stronger. Become unstoppable.</p>
+      <div class="hero-ctas">
+        <a href="#" class="btn-primary open-booking">
+          <span class="btn-glow"></span>
+          Book a Class
+        </a>
+        <a href="#programs" class="btn-secondary">View Programs</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat">
+          <span class="hstat-num">2,400+</span>
+          <span class="hstat-label">Members</span>
+        </div>
+        <div class="hstat-divider"></div>
+        <div class="hstat">
+          <span class="hstat-num">98%</span>
+          <span class="hstat-label">Success Rate</span>
+        </div>
+        <div class="hstat-divider"></div>
+        <div class="hstat">
+          <span class="hstat-num">24/7</span>
+          <span class="hstat-label">Access</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-left scroll-reveal">
+          <div class="section-tag">Our Story</div>
+          <h2 class="section-title">Built for the <span class="text-accent">Relentless</span></h2>
+          <p class="about-body">AURAFIT LAB wasn't built for casual gym-goers. It was engineered for those who refuse to plateau — who demand data-driven programming, elite coaching, and a performance environment that matches their ambition.</p>
+          <p class="about-body">Our proprietary AURA System™ combines biometric feedback, adaptive programming, and recovery science to deliver results that outlast motivation.</p>
+          <a href="#programs" class="btn-outline">Explore System</a>
+        </div>
+        <div class="about-right scroll-reveal">
+          <div class="about-visual">
+            <div class="av-ring ring-outer"></div>
+            <div class="av-ring ring-middle"></div>
+            <div class="av-inner">
+              <span class="av-letter">AF</span>
+              <span class="av-sub">LAB</span>
+            </div>
+            <div class="av-stat s1"><span>87%</span><small>Avg Strength Gain</small></div>
+            <div class="av-stat s2"><span>4.9★</span><small>Member Rating</small></div>
+            <div class="av-stat s3"><span>12wk</span><small>First Results</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="counters scroll-reveal">
+        <div class="counter-card">
+          <div class="counter-num" data-target="12400">0</div>
+          <div class="counter-label">Members Trained</div>
+        </div>
+        <div class="counter-card">
+          <div class="counter-num" data-target="4800000">0</div>
+          <div class="counter-label">Calories Burned</div>
+        </div>
+        <div class="counter-card">
+          <div class="counter-num" data-target="47">0</div>
+          <div class="counter-label">Expert Coaches</div>
+        </div>
+        <div class="counter-card">
+          <div class="counter-num" data-target="98">0</div>
+          <div class="counter-label">Success Rate %</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section class="programs" id="programs">
+    <div class="container">
+      <div class="section-header scroll-reveal">
+        <div class="section-tag">What We Offer</div>
+        <h2 class="section-title">Elite <span class="text-accent">Programs</span></h2>
+        <p class="section-sub">Every program is engineered for maximum adaptation. Science meets discipline.</p>
+      </div>
+      <div class="programs-grid">
+        <div class="program-card scroll-reveal" data-color="green">
+          <div class="pc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6.5 6.5h11M6.5 17.5h11M12 2v20M4 9.5l2 2.5-2 2.5M20 9.5l-2 2.5 2 2.5"/></svg></div>
+          <h3>Strength Training</h3>
+          <p>Progressive overload protocol built around your 1RM. Powerlifting fundamentals meet modern sports science.</p>
+          <ul class="pc-features">
+            <li>Personalised loading schemes</li>
+            <li>Compound movement mastery</li>
+            <li>Monthly strength assessments</li>
+          </ul>
+          <a href="#" class="pc-link open-booking">Book Now →</a>
+        </div>
+        <div class="program-card scroll-reveal" data-color="blue">
+          <div class="pc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <h3>Fat Burn Program</h3>
+          <p>Metabolic conditioning meets strategic nutrition. Torch calories, preserve muscle, reshape your physique.</p>
+          <ul class="pc-features">
+            <li>Metabolic rate optimisation</li>
+            <li>Zone-based cardio programming</li>
+            <li>Nutrition macro tracking</li>
+          </ul>
+          <a href="#" class="pc-link open-booking">Book Now →</a>
+        </div>
+        <div class="program-card scroll-reveal" data-color="accent">
+          <div class="pc-badge">Most Popular</div>
+          <div class="pc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+          <h3>HIIT Sessions</h3>
+          <p>High-intensity intervals engineered for maximum caloric afterburn. Brutal efficiency, measurable results.</p>
+          <ul class="pc-features">
+            <li>45-min full-body circuits</li>
+            <li>Heart rate zone training</li>
+            <li>EPOC optimised protocols</li>
+          </ul>
+          <a href="#" class="pc-link open-booking">Book Now →</a>
+        </div>
+        <div class="program-card scroll-reveal" data-color="purple">
+          <div class="pc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/><path d="M8 12h8M12 8v8"/></svg></div>
+          <h3>Bodybuilding Pro</h3>
+          <p>Competition-grade hypertrophy programming. Volume, frequency, and split design for elite aesthetics.</p>
+          <ul class="pc-features">
+            <li>PPL + specialisation splits</li>
+            <li>Periodised hypertrophy blocks</li>
+            <li>Posing & physique coaching</li>
+          </ul>
+          <a href="#" class="pc-link open-booking">Book Now →</a>
+        </div>
+        <div class="program-card scroll-reveal" data-color="teal">
+          <div class="pc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>Mobility & Recovery</h3>
+          <p>Systematic soft tissue work, fascial release, and joint mobility to keep you training at full capacity.</p>
+          <ul class="pc-features">
+            <li>Functional Range Conditioning</li>
+            <li>Deload week programming</li>
+            <li>Sleep & recovery protocols</li>
+          </ul>
+          <a href="#" class="pc-link open-booking">Book Now →</a>
+        </div>
+        <div class="program-card scroll-reveal" data-color="red">
+          <div class="pc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18M3 6h18M3 18h18"/></svg></div>
+          <h3>Athlete Conditioning</h3>
+          <p>Sport-specific performance training. Speed, power, agility, and endurance for competitive athletes.</p>
+          <ul class="pc-features">
+            <li>Sport-specific movement patterns</li>
+            <li>Power & plyometric development</li>
+            <li>In-season load management</li>
+          </ul>
+          <a href="#" class="pc-link open-booking">Book Now →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-header scroll-reveal">
+        <div class="section-tag">Investment</div>
+        <h2 class="section-title">Choose Your <span class="text-accent">Path</span></h2>
+        <p class="section-sub">No contracts. Cancel anytime. Your transformation, your terms.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card scroll-reveal">
+          <div class="plan-header">
+            <div class="plan-tag">Starter</div>
+            <div class="plan-price"><span class="price-currency">$</span>19<span class="price-period">/mo</span></div>
+            <p class="plan-desc">Perfect for those beginning their performance journey.</p>
+          </div>
+          <ul class="plan-features">
+            <li><span class="check">✓</span> 8 group classes/month</li>
+            <li><span class="check">✓</span> Basic fitness assessment</li>
+            <li><span class="check">✓</span> Access to app & tracker</li>
+            <li><span class="check">✓</span> Community forum access</li>
+            <li><span class="muted">—</span> Personal coach sessions</li>
+            <li><span class="muted">—</span> Nutrition programming</li>
+            <li><span class="muted">—</span> Recovery suite access</li>
+          </ul>
+          <button class="btn-plan open-booking">Subscribe</button>
+        </div>
+        <div class="pricing-card popular scroll-reveal">
+          <div class="popular-badge">MOST POPULAR</div>
+          <div class="plan-header">
+            <div class="plan-tag">Pro Athlete</div>
+            <div class="plan-price"><span class="price-currency">$</span>39<span class="price-period">/mo</span></div>
+            <p class="plan-desc">The complete system for serious performers.</p>
+          </div>
+          <ul class="plan-features">
+            <li><span class="check">✓</span> Unlimited group classes</li>
+            <li><span class="check">✓</span> Advanced biometric assessment</li>
+            <li><span class="check">✓</span> Full app + analytics suite</li>
+            <li><span class="check">✓</span> Private community access</li>
+            <li><span class="check">✓</span> 2 coach sessions/month</li>
+            <li><span class="check">✓</span> Macro nutrition planning</li>
+            <li><span class="muted">—</span> Recovery suite access</li>
+          </ul>
+          <button class="btn-plan plan-popular-btn open-booking">Subscribe</button>
+        </div>
+        <div class="pricing-card scroll-reveal">
+          <div class="plan-header">
+            <div class="plan-tag">Elite Performance</div>
+            <div class="plan-price"><span class="price-currency">$</span>69<span class="price-period">/mo</span></div>
+            <p class="plan-desc">Total immersion in the AURAFIT performance ecosystem.</p>
+          </div>
+          <ul class="plan-features">
+            <li><span class="check">✓</span> Unlimited all access</li>
+            <li><span class="check">✓</span> Full biometric profiling</li>
+            <li><span class="check">✓</span> White-glove app experience</li>
+            <li><span class="check">✓</span> VIP member community</li>
+            <li><span class="check">✓</span> 8 private coach sessions</li>
+            <li><span class="check">✓</span> Full nutrition coaching</li>
+            <li><span class="check">✓</span> Recovery suite unlimited</li>
+          </ul>
+          <button class="btn-plan open-booking">Subscribe</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAINERS -->
+  <section class="trainers" id="trainers">
+    <div class="container">
+      <div class="section-header scroll-reveal">
+        <div class="section-tag">The Team</div>
+        <h2 class="section-title">Elite <span class="text-accent">Coaches</span></h2>
+        <p class="section-sub">Every coach is a specialist. Every session is intentional.</p>
+      </div>
+      <div class="trainers-grid">
+        <div class="trainer-card scroll-reveal">
+          <div class="trainer-avatar"><div class="ta-inner">DK</div><div class="ta-ring"></div></div>
+          <div class="trainer-info">
+            <h3>Drake Keller</h3>
+            <div class="trainer-spec">Strength & Powerlifting</div>
+            <div class="trainer-exp">12 years experience</div>
+            <p class="trainer-bio">Former IPF competitor. Specialises in raw strength programming and competition prep.</p>
+          </div>
+          <div class="trainer-socials">
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg></a>
+            <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          </div>
+        </div>
+        <div class="trainer-card scroll-reveal">
+          <div class="trainer-avatar"><div class="ta-inner">MR</div><div class="ta-ring"></div></div>
+          <div class="trainer-info">
+            <h3>Maya Reyes</h3>
+            <div class="trainer-spec">HIIT & Metabolic</div>
+            <div class="trainer-exp">8 years experience</div>
+            <p class="trainer-bio">NASM-certified metabolic specialist. Transforms bodies through intelligent high-intensity protocols.</p>
+          </div>
+          <div class="trainer-socials">
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg></a>
+            <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          </div>
+        </div>
+        <div class="trainer-card scroll-reveal">
+          <div class="trainer-avatar"><div class="ta-inner">JA</div><div class="ta-ring"></div></div>
+          <div class="trainer-info">
+            <h3>Jordan Ash</h3>
+            <div class="trainer-spec">Bodybuilding & Aesthetics</div>
+            <div class="trainer-exp">10 years experience</div>
+            <p class="trainer-bio">IFBB professional. Expert in hypertrophy science and contest prep nutrition periodisation.</p>
+          </div>
+          <div class="trainer-socials">
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg></a>
+            <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          </div>
+        </div>
+        <div class="trainer-card scroll-reveal">
+          <div class="trainer-avatar"><div class="ta-inner">SL</div><div class="ta-ring"></div></div>
+          <div class="trainer-info">
+            <h3>Sofia Lane</h3>
+            <div class="trainer-spec">Mobility & Recovery</div>
+            <div class="trainer-exp">7 years experience</div>
+            <p class="trainer-bio">FRC specialist and sports physiotherapist. Rebuilds movement patterns and optimises recovery.</p>
+          </div>
+          <div class="trainer-socials">
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg></a>
+            <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT SECTION
+       ============================================================ -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-header scroll-reveal">
+        <div class="section-tag">Find Us</div>
+        <h2 class="section-title">Get In <span class="text-accent">Touch</span></h2>
+        <p class="section-sub">We're here to help you start, progress, and perform at your absolute best.</p>
+      </div>
+      <div class="contact-grid scroll-reveal">
+        <div class="contact-info">
+          <!-- Address -->
+          <div class="contact-block">
+            <div class="contact-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                <circle cx="12" cy="9" r="2.5"/>
+              </svg>
+            </div>
+            <div class="contact-block-content">
+              <div class="contact-block-label">Address</div>
+              <div class="contact-block-value">
+                347 Performance Drive, Suite 200<br>
+                Austin, TX 78701
+              </div>
+            </div>
+          </div>
+          <!-- Phone -->
+          <div class="contact-block">
+            <div class="contact-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.38 2 2 0 0 1 3.59 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.74a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <div class="contact-block-content">
+              <div class="contact-block-label">Phone</div>
+              <div class="contact-block-value">
+                <a href="tel:+15124780392">(512) 478-0392</a>
+              </div>
+            </div>
+          </div>
+          <!-- Email -->
+          <div class="contact-block">
+            <div class="contact-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div class="contact-block-content">
+              <div class="contact-block-label">Email</div>
+              <div class="contact-block-value">
+                <a href="mailto:hello@aurafitlab.com">hello@aurafitlab.com</a>
+              </div>
+            </div>
+          </div>
+          <!-- Hours -->
+          <div class="contact-block">
+            <div class="contact-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div class="contact-block-content">
+              <div class="contact-block-label">Hours</div>
+              <div class="contact-block-value">
+                Mon – Fri: 5:00 AM – 11:00 PM<br>
+                Sat – Sun: 6:00 AM – 9:00 PM
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map / Location visual -->
+        <div class="contact-map">
+          <div class="map-grid-bg"></div>
+          <div class="map-pin">
+            <div class="map-pin-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                <circle cx="12" cy="9" r="2.5"/>
+              </svg>
+            </div>
+            <div class="map-pin-label">AURAFIT LAB</div>
+            <div class="map-pin-sub">347 PERFORMANCE DRIVE, AUSTIN TX</div>
+          </div>
+          <div class="map-hours">
+            <strong>Today's Hours</strong>
+            5:00 AM – 11:00 PM
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="footer-glow"></div>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="logo-mark">AF</span>
+            <span class="logo-text">AURAFIT <em>LAB</em></span>
+          </div>
+          <p class="footer-tagline">Engineering peak performance.<br>One rep at a time.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg></a>
+            <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.41 19.1C5.12 19.56 12 19.56 12 19.56s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.34z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-links-grid">
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#trainers">Our Coaches</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Press</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Programs</h4>
+            <ul>
+              <li><a href="#programs">Strength</a></li>
+              <li><a href="#programs">Fat Burn</a></li>
+              <li><a href="#programs">HIIT</a></li>
+              <li><a href="#programs">Bodybuilding</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Membership</h4>
+            <ul>
+              <li><a href="#pricing">Starter Plan</a></li>
+              <li><a href="#pricing">Pro Athlete</a></li>
+              <li><a href="#pricing">Elite</a></li>
+              <li><a href="#" class="open-booking">Book Class</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="mailto:hello@aurafitlab.com">hello@aurafitlab.com</a></li>
+              <li><a href="tel:+15124780392">(512) 478-0392</a></li>
+              <li><a href="#contact">347 Performance Drive</a></li>
+              <li><a href="#contact">Austin, TX 78701</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 AURAFIT LAB. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
